@@ -6,7 +6,7 @@ The image is built once, pushed to **GHCR**, then rolled out to **ECS Fargate** 
 
 ## Required GitHub configuration
 
-Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/sre-drift-sentinel`.
+Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/drift-sentinel`.
 
 ### Secrets
 
@@ -36,17 +36,17 @@ registry secret.
 ## Configure with the GitHub CLI
 
 ```bash
-gh secret set AWS_ROLE_ARN --repo JUDORAVI/sre-drift-sentinel \
+gh secret set AWS_ROLE_ARN --repo JUDORAVI/drift-sentinel \
   --body "arn:aws:iam::<ACCOUNT_ID>:role/github-actions-drift-sentinel"
 
-gh variable set AWS_REGION --repo JUDORAVI/sre-drift-sentinel --body "us-east-1"
-gh variable set ECS_CLUSTER --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel-dev"
-gh variable set ECS_SERVICE --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel-dev"
-gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel-dev"
-gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel"
-gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel-dev"
-gh variable set K8S_NAMESPACE --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel"
-gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-drift-sentinel --body "drift-sentinel"
+gh variable set AWS_REGION --repo JUDORAVI/drift-sentinel --body "us-east-1"
+gh variable set ECS_CLUSTER --repo JUDORAVI/drift-sentinel --body "drift-sentinel-dev"
+gh variable set ECS_SERVICE --repo JUDORAVI/drift-sentinel --body "drift-sentinel-dev"
+gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/drift-sentinel --body "drift-sentinel-dev"
+gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/drift-sentinel --body "drift-sentinel"
+gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/drift-sentinel --body "drift-sentinel-dev"
+gh variable set K8S_NAMESPACE --repo JUDORAVI/drift-sentinel --body "drift-sentinel"
+gh variable set K8S_DEPLOYMENT --repo JUDORAVI/drift-sentinel --body "drift-sentinel"
 ```
 
 ## AWS OIDC role
@@ -67,14 +67,14 @@ gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-drift-sentinel --body "drift-
      cluster RBAC expects for the mapped IAM principal.
 4. Set `AWS_ROLE_ARN` to the role ARN.
 
-The reusable Terraform for this lives in the `sre-toolbox` repo under
+The reusable Terraform for this lives in the `toolbox` repo under
 `terraform/github-oidc/`.
 
 ## Run a deployment
 
 ```bash
-gh workflow run deploy.yml --repo JUDORAVI/sre-drift-sentinel -f target=ecs
-gh workflow run deploy.yml --repo JUDORAVI/sre-drift-sentinel -f target=eks
+gh workflow run deploy.yml --repo JUDORAVI/drift-sentinel -f target=ecs
+gh workflow run deploy.yml --repo JUDORAVI/drift-sentinel -f target=eks
 ```
 
 Or locally:
@@ -86,7 +86,7 @@ ECS_CLUSTER=drift-sentinel-dev \
 ECS_SERVICE=drift-sentinel-dev \
 ECS_TASK_DEFINITION=drift-sentinel-dev \
 ECS_CONTAINER_NAME=drift-sentinel \
-IMAGE=ghcr.io/JUDORAVI/sre-drift-sentinel:latest \
+IMAGE=ghcr.io/JUDORAVI/drift-sentinel:latest \
 ./scripts/deploy-ecs.sh
 
 # EKS
@@ -94,7 +94,7 @@ AWS_REGION=us-east-1 \
 EKS_CLUSTER_NAME=drift-sentinel-dev \
 K8S_NAMESPACE=drift-sentinel \
 K8S_DEPLOYMENT=drift-sentinel \
-IMAGE=ghcr.io/JUDORAVI/sre-drift-sentinel:latest \
+IMAGE=ghcr.io/JUDORAVI/drift-sentinel:latest \
 ./scripts/deploy-eks.sh
 ```
 

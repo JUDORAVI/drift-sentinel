@@ -1,3 +1,3 @@
-module github.com/JUDORAVI/sre-drift-sentinel
+module github.com/JUDORAVI/drift-sentinel
 
 go 1.22

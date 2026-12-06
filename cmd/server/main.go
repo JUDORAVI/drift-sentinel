@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/JUDORAVI/sre-drift-sentinel/internal/app"
+	"github.com/JUDORAVI/drift-sentinel/internal/app"
 )
 
 func main() {

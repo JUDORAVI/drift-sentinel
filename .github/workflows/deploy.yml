@@ -19,7 +19,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: deploy-sre-drift-sentinel-${{ inputs.target || 'ecs' }}
+  group: deploy-drift-sentinel-${{ inputs.target || 'ecs' }}
   cancel-in-progress: false
 
 env:
