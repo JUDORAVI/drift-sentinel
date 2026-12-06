@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: drift-sentinel
+  namespace: drift-sentinel
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: drift-sentinel.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: drift-sentinel
+                port:
+                  name: http
+  tls:
+    - hosts: [drift-sentinel.example.com]
+      secretName: drift-sentinel-tls

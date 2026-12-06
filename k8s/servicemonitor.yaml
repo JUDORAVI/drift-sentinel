@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: drift-sentinel
+  namespace: drift-sentinel
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: drift-sentinel
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
